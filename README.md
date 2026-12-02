@@ -125,10 +125,9 @@ MITRE ATT&CK: **T1110 — Brute Force** (Credential Access).
 
 | | |
 | --- | --- |
-| Architecture | ![architecture](screenshots/architecture.png) |
-| Brute-force alerts | ![alerts](screenshots/brute-force-alerts.png) |
-| Rule 100101 firing | ![rule fired](screenshots/rule-100101-fired.png) |
-| Alert details | ![details](screenshots/alert-details.png) |
+| Brute-force alerts in the dashboard | ![alerts](screenshots/brute-force-alerts.png) |
+| Rule 100101 firing (level 14) | ![rule fired](screenshots/rule-100101-fired.png) |
+| Expanded alert details | ![details](screenshots/alert-details.png) |
 
 ## What I took away from it
 
