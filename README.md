@@ -24,18 +24,18 @@ The goal was to practise the full workflow a SOC analyst actually goes through: 
 
 ## Lab architecture
 
-Everything runs in VirtualBox on a host-only network (`192.168.56.0/24`).
+Everything runs in VirtualBox on an isolated host-only network.
 
-| Machine | Role | IP |
-| --- | --- | --- |
-| Ubuntu Server 24.04 | Wazuh manager / indexer / dashboard | 192.168.56.x |
-| Windows 11 | Monitored endpoint (Wazuh agent + Sysmon) | 192.168.56.20 |
-| Host machine | Attacker (source of the brute force) | 192.168.56.1 |
+| Machine | Role |
+| --- | --- |
+| Ubuntu Server 24.04 | Wazuh manager / indexer / dashboard |
+| Windows 11 | Monitored endpoint (Wazuh agent + Sysmon) |
+| Host machine | Attacker (source of the brute force) |
 
 ```mermaid
 flowchart TD
-    A["Attacker<br/>192.168.56.1"]
-    B["Windows 11 Endpoint<br/>192.168.56.20<br/>Wazuh agent + Sysmon"]
+    A["Attacker<br/>(host machine)"]
+    B["Windows 11 Endpoint<br/>Wazuh agent + Sysmon"]
     C["Wazuh SIEM on Ubuntu<br/>Manager / Indexer / Dashboard"]
     D["Alerts raised<br/>Rules 100100 and 100101 fire"]
 
