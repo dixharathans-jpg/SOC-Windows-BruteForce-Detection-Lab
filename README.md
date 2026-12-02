@@ -13,6 +13,15 @@ The goal was to practise the full workflow a SOC analyst actually goes through: 
 - Mapping detections to MITRE ATT&CK
 - Running a Tier 1 investigation and writing an incident report
 
+## How I built it
+
+1. Deployed Wazuh (manager, indexer, dashboard) on an Ubuntu Server VM.
+2. Onboarded the Windows 11 endpoint with the Wazuh agent and installed Sysmon for richer logging.
+3. Confirmed Windows logon events (4625 failures, 4624 success) were reaching the dashboard.
+4. Simulated an SMB brute force against the `jsmith` account from the host machine.
+5. Wrote two custom rules in `local_rules.xml` and tested them with the Ruleset Test tool until they fired correctly.
+6. Investigated the resulting alert as a Tier 1 analyst and documented it in an incident report.
+
 ## Lab architecture
 
 Everything runs in VirtualBox on a host-only network (`192.168.56.0/24`).
@@ -23,13 +32,21 @@ Everything runs in VirtualBox on a host-only network (`192.168.56.0/24`).
 | Windows 11 | Monitored endpoint (Wazuh agent + Sysmon) | 192.168.56.20 |
 | Host machine | Attacker (source of the brute force) | 192.168.56.1 |
 
-```
-Attacker (192.168.56.1)
-        |
-        |  SMB brute force against jsmith
-        v
-Windows 11 endpoint (192.168.56.20)  --- logs --->  Wazuh on Ubuntu
-   Wazuh agent + Sysmon                              rules fire, alerts raised
+```mermaid
+flowchart TD
+    A["Attacker<br/>192.168.56.1"]
+    B["Windows 11 Endpoint<br/>192.168.56.20<br/>Wazuh agent + Sysmon"]
+    C["Wazuh SIEM on Ubuntu<br/>Manager / Indexer / Dashboard"]
+    D["Alerts raised<br/>Rules 100100 and 100101 fire"]
+
+    A -->|"SMB brute force against jsmith"| B
+    B -->|"forwards logs"| C
+    C -->|"detection rules match"| D
+
+    style A fill:#ffdede,stroke:#c0392b,stroke-width:2px,color:#111
+    style B fill:#dce9ff,stroke:#2b6cb0,stroke-width:2px,color:#111
+    style C fill:#dcffe4,stroke:#2f855a,stroke-width:2px,color:#111
+    style D fill:#fff3cd,stroke:#b7791f,stroke-width:2px,color:#111
 ```
 
 ## Tools used
